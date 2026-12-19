@@ -152,6 +152,7 @@ Notes on the 18 December notebook:
   year    = {2026}
 }
 ```
+```text
 G-TIDSpp/
 ├── Round4_Revision/
 │   ├── README.md                               # Maps every round-4 number to its notebook cell or file
@@ -171,4 +172,5 @@ G-TIDSpp/
 │       ├── encoder_fixed_test_probs.npz        # Flow and fused test probabilities, C9 corrected (18 Dec)
 │       ├── execution_summary_17Dec.json        # Summary of the further run (fused macro-F1 0.5782)
 │       └── split_indices.npz                   # Row positions of the train/validation/test flows (70/15/15, seed 42)
+```
                                   
