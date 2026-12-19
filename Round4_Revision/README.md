@@ -152,21 +152,23 @@ Notes on the 18 December notebook:
   year    = {2026}
 }
 ```
-Round4_Revision/
-
-  README.md
-  
-  notebooks/
-  
-    reviewer-squery-round4-16Dec.ipynb
-    reviewer-squery-round4-18Dec.ipynb
-  
-  results/
-  
-    r4_values.json, r4_values.tex
-    R4_C9_class_weights.csv, R4_C9_retrain.csv,
-    R4_C9_priorshift_estimate.csv, R4_graph_diagnostics.csv
-    encoder_c9.pth, encoder_fixed.pth
-    encoder_c9_test_probs.npz, encoder_fixed_test_probs.npz
-    execution_summary.json
-    split_indices.npz
+G-TIDSpp/
+├── Round4_Revision/
+│   ├── README.md                               # Maps every round-4 number to its notebook cell or file
+│   ├── notebooks/
+│   │   ├── reviewer-squery-round4-16Dec.ipynb  # Part 1: pipeline, R3-01, R4-00 to R4-03 (C9 weights, prior-shift estimate, graph diagnostics)
+│   │   └── reviewer-squery-round4-18Dec.ipynb  # Part 2: pipeline, R3-01, R4-05/R4-05b (C9 retraining), R4-06 (save)
+│   └── results/
+│       ├── r4_values.json                      # All round-4 values printed by R4-00 to R4-05 (18 Dec run)
+│       ├── r4_values.tex                       # Same values as LaTeX macros
+│       ├── R4_C9_class_weights.csv             # Realised vs intended class loss weights (Table 24)
+│       ├── R4_C9_retrain.csv                   # Per-class recall change after correcting C9 (Section 6.16)
+│       ├── R4_C9_priorshift_estimate.csv       # First-order C9 estimate; fused recall of the 18 Dec run
+│       ├── R4_graph_diagnostics.csv            # Per-split snapshot, sampler and history statistics (Section 6.15)
+│       ├── encoder_c9.pth                      # Retrained encoder, C9 as executed
+│       ├── encoder_fixed.pth                   # Retrained encoder, C9 corrected
+│       ├── encoder_c9_test_probs.npz           # Flow and fused test probabilities, C9 as executed (18 Dec)
+│       ├── encoder_fixed_test_probs.npz        # Flow and fused test probabilities, C9 corrected (18 Dec)
+│       ├── execution_summary_17Dec.json        # Summary of the further run (fused macro-F1 0.5782)
+│       └── split_indices.npz                   # Row positions of the train/validation/test flows (70/15/15, seed 42)
+                                  
