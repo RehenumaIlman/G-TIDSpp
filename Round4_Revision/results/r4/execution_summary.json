@@ -1,0 +1,88 @@
+{
+  "execution_summary": {
+    "start_time": "2026-12-17T20:51:00.047587",
+    "end_time": "2026-12-17T23:00:26.390657",
+    "execution_time_seconds": 7766.343055,
+    "pipeline_version": "G-TIDS++ with ALL bug fixes",
+    "status": "COMPLETE"
+  },
+  "performance_metrics": {
+    "transformer_only": {
+      "accuracy": 0.9605149226595792,
+      "macro_f1": 0.5663656271019396
+    },
+    "final_system": {
+      "accuracy": 0.9614331194362115,
+      "macro_f1": 0.578247176389563,
+      "weighted_f1": 0.9491494005729239,
+      "includes_rf_gate": true,
+      "includes_llm_inference": false
+    },
+    "calibration": {
+      "expected_calibration_error": 0.08902506138666066
+    }
+  },
+  "recall_reporting": {
+    "rare_recall_strict": 0.4095359195807101,
+    "rare_class_definition": "support/N < 0.0025 (8 classes)",
+    "macro_attack_recall": 0.5906870827886139,
+    "macro_attack_definition": "all 14 attack classes",
+    "note": "The submitted manuscript reported macro_attack_recall under the name \"rare attack recall\"."
+  },
+  "gate_audit": {
+    "tau": 0.92,
+    "fired": 3385,
+    "fire_rate": 0.008854974612251518,
+    "is_live": true
+  },
+  "data_statistics": {
+    "original_samples": 2548473,
+    "training_samples_real": 1783931,
+    "training_samples_synthetic": 49979,
+    "validation_samples": 382271,
+    "test_samples": 382271,
+    "augmentation_applied": true,
+    "augmentation_ratio": 0.02801621811605942,
+    "features_used": 28,
+    "classes": [
+      "Benign Traffic",
+      "DDoS ICMP Flood",
+      "DDoS UDP Flood",
+      "DoS ICMP Flood",
+      "DoS TCP Flood",
+      "DoS UDP Flood",
+      "MITM ARP Spoofing",
+      "MQTT DDoS Publish Flood",
+      "MQTT DoS Connect Flood",
+      "MQTT DoS Publish Flood",
+      "MQTT Malformed",
+      "Recon OS Scan",
+      "Recon Ping Sweep",
+      "Recon Port Scan",
+      "Recon Vulnerability Scan"
+    ]
+  },
+  "academic_integrity": {
+    "tgnn_uses_real_data_only": true,
+    "transformer_uses_real_synthetic": true,
+    "no_data_leakage": true,
+    "proper_calibration_metrics": true,
+    "reproducible_results": true
+  },
+  "revision_round1_corrections": {
+    "correction_1": "Dead confidence gate repaired: RARE_ATTACK_SET is now a proper 8-class subset, so the predicate is non-trivial and the gate fires.",
+    "correction_2": "Fusion weights de-inverted: the standard branch (Eq. 13, alpha=0.7 on the Transformer) is now reachable. Previously the effective weight was 0.3.",
+    "correction_3": "Label leakage removed from the TGNN: edge protocol is derived from observable header fields, and the label-diversity node feature is replaced by destination-port cardinality.",
+    "correction_4": "Degenerate topology repaired: singleton edges admitted and edges made bidirectional.",
+    "correction_5": "Recall reporting corrected: rare-class recall and macro attack recall are now reported separately."
+  },
+  "critical_fixes_applied": {
+    "fix_1": "Global node space for TGNN (consistent node indices)",
+    "fix_2": "Gradient accumulation for TGNN (no OOM)",
+    "fix_3": "Fixed validation sampler logic",
+    "fix_4": "Down-weighted synthetic samples in Transformer",
+    "fix_5": "TGNN window labeling uses frequency \u00d7 rarity",
+    "fix_6": "PyTorch \u22652.6 safe checkpoint loading",
+    "fix_7": "All original fixes maintained"
+  }
+}
