@@ -168,5 +168,5 @@ Round4_Revision/
     R4_C9_priorshift_estimate.csv, R4_graph_diagnostics.csv
     encoder_c9.pth, encoder_fixed.pth
     encoder_c9_test_probs.npz, encoder_fixed_test_probs.npz
-    execution_summary_17Dec.json
+    execution_summary.json
     split_indices.npz
