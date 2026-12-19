@@ -153,11 +153,16 @@ Notes on the 18 December notebook:
 }
 ```
 Round4_Revision/
+
   README.md
+  
   notebooks/
+  
     reviewer-squery-round4-16Dec.ipynb
     reviewer-squery-round4-18Dec.ipynb
+  
   results/
+  
     r4_values.json, r4_values.tex
     R4_C9_class_weights.csv, R4_C9_retrain.csv,
     R4_C9_priorshift_estimate.csv, R4_graph_diagnostics.csv
